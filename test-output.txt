@@ -1,5 +1,5 @@
 ======================================================================
-GLAND SELF-TEST — fresh state
+LIMBIC SELF-TEST — fresh state
 ======================================================================
 $ endocrine.py state
 HORMONES (level / set point / sensitivity):
@@ -52,14 +52,15 @@ KNOBS:
   surge_drain_multiplier: 1.0
   seeking_pressure: 0.0
   dream_pressure: 0.2
-events logged: 0  last_tick: 2026-12-18T06:15:50+00:00
+REFLEXES: 0 open item(s) in the reflex queue (nerve.py)
+events logged: 0  last_tick: 2026-12-18T08:38:36+00:00
 
 RECOMMEND @ START:
-$ endocrine.py recommend /home/hatch/workspace/endocrine-harness/_test_candidates.json
-1. Big speculative swarm build [codex-sf/swarm-build] score 46.55 — value 80 base 82.4 | novelty +3.5 (tol 1.00) | trust +0.0 | urgency +7.2 | risk +0.0 | /effort 2
-2. Steady inbox triage sweep [hermes-sf/triage] score 40.20 — value 35 base 36.1 | novelty +1.0 (tol 1.00) | trust +0.0 | urgency +3.1 | risk +0.0 | /effort 1
-3. Repeat the proven filing task [claude-mac/filing] score 33.85 — value 30 base 30.9 | novelty +0.2 (tol 1.00) | trust +0.0 | urgency +2.7 | risk +0.0 | /effort 1
-4. Novel REA probe on a new target [hermes-sf/rea-probe] score 33.17 — value 55 base 56.6 | novelty +4.8 (tol 1.00) | trust +0.0 | urgency +5.0 | risk +0.0 | /effort 2
+$ endocrine.py recommend /tmp/limbic-test-run-0zb8y_jn/_test_candidates.json
+1. Big speculative swarm build [codex-sf/swarm-build] score 46.55 — value 80 base 82.4 | novelty +3.5 (tol 1.00) | trust +0.0 (post-effort, familiarity x1.00) | urgency +7.2 | risk +0.0 | /effort 2 | predicted 35.0 (self-computed: no-history prior 35 (no prior swarm-build events))
+2. Steady inbox triage sweep [hermes-sf/triage] score 40.20 — value 35 base 36.1 | novelty +1.0 (tol 1.00) | trust +0.0 (post-effort, familiarity x1.00) | urgency +3.1 | risk +0.0 | /effort 1 | predicted 35.0 (self-computed: no-history prior 35 (no prior triage events))
+3. Repeat the proven filing task [claude-mac/filing] score 33.85 — value 30 base 30.9 | novelty +0.2 (tol 1.00) | trust +0.0 (post-effort, familiarity x1.00) | urgency +2.7 | risk +0.0 | /effort 1 | predicted 35.0 (self-computed: no-history prior 35 (no prior filing events))
+4. Novel REA probe on a new target [hermes-sf/rea-probe] score 33.17 — value 55 base 56.6 | novelty +4.8 (tol 1.00) | trust +0.0 (post-effort, familiarity x1.00) | urgency +5.0 | risk +0.0 | /effort 2 | predicted 35.0 (self-computed: no-history prior 35 (no prior rea-probe events))
 
 ======================================================================
 EVENT SEQUENCE (15 events)
@@ -114,11 +115,11 @@ STATE @ END
 ======================================================================
 $ endocrine.py state
 HORMONES (level / set point / sensitivity):
-  dopamine       100.0 /  50.0 / 1.00
+  dopamine        90.3 /  50.0 / 1.00
   cortisol        54.0 /  30.0 / 1.00
-  serotonin       96.5 /  55.0 / 1.00
+  serotonin       90.7 /  55.0 / 1.00
   adrenaline      50.0 /  10.0 / 1.00
-  oxytocin        87.0 /  50.0 / 1.00
+  oxytocin        86.8 /  50.0 / 1.00
   testosterone    51.0 /  45.0 / 1.00
   melatonin       23.0 /  20.0 / 1.00
 TOLERANCE (dopamine payout factor per task class):
@@ -147,9 +148,9 @@ KNOBS:
   recovery_mode: False
   parallelism_cap: 2
   retry_persistence: 5
-  exploration_bonus: 1.0
+  exploration_bonus: 0.838
   urgency: 0.54
-  seeking: 1.0
+  seeking: 0.903
   risk_appetite: 0.51
   lane_preference_order: ['claude-mac', 'hermes-sf', 'codex-sf']
   lane_trust: {'claude-mac': 86.0, 'hermes-sf': 81.0, 'codex-sf': 26.0}
@@ -167,14 +168,15 @@ KNOBS:
   surge_drain_multiplier: 1.0
   seeking_pressure: 0.0
   dream_pressure: 0.23
-events logged: 15  last_tick: 2026-12-18T06:15:51+00:00
+REFLEXES: 0 open item(s) in the reflex queue (nerve.py)
+events logged: 15  last_tick: 2026-12-18T08:38:37+00:00
 
 RECOMMEND @ END:
-$ endocrine.py recommend /home/hatch/workspace/endocrine-harness/_test_candidates.json
-1. Steady inbox triage sweep [hermes-sf/triage] score 63.26 — value 35 base 44.8 | novelty +4.6 (tol 0.67) | trust +8.1 | urgency +5.7 | risk +0.1 | /effort 1
-2. Big speculative swarm build [codex-sf/swarm-build] score 58.22 — value 80 base 102.3 | novelty +7.0 (tol 1.00) | trust -6.3 | urgency +13.0 | risk +0.4 | /effort 2
-3. Repeat the proven filing task [claude-mac/filing] score 54.25 — value 30 base 38.4 | novelty +1.6 (tol 0.45) | trust +9.4 | urgency +4.9 | risk +0.0 | /effort 1
-4. Novel REA probe on a new target [hermes-sf/rea-probe] score 52.13 — value 55 base 70.3 | novelty +16.3 (tol 0.82) | trust +8.1 | urgency +8.9 | risk +0.6 | /effort 2
+$ endocrine.py recommend /tmp/limbic-test-run-0zb8y_jn/_test_candidates.json
+1. Steady inbox triage sweep [hermes-sf/triage] score 64.22 — value 35 base 43.5 | novelty +4.2 (tol 0.67) | trust +10.7 (post-effort, familiarity x1.33) | urgency +5.7 | risk +0.1 | /effort 1 | predicted 35.0 (self-computed: triage history mean over 2 prior event(s))
+2. Repeat the proven filing task [claude-mac/filing] score 58.16 — value 30 base 37.3 | novelty +1.4 (tol 0.45) | trust +14.5 (post-effort, familiarity x1.55) | urgency +4.9 | risk +0.0 | /effort 1 | predicted 30.0 (self-computed: filing history mean over 4 prior event(s))
+3. Novel REA probe on a new target [hermes-sf/rea-probe] score 55.85 — value 55 base 68.4 | novelty +14.7 (tol 0.82) | trust +9.5 (post-effort, familiarity x1.18) | urgency +8.9 | risk +0.6 | /effort 2 | predicted 60.0 (self-computed: rea-probe history mean over 1 prior event(s))
+4. Big speculative swarm build [codex-sf/swarm-build] score 53.37 — value 80 base 99.5 | novelty +6.3 (tol 1.00) | trust -6.2 (post-effort, familiarity x1.00) | urgency +13.0 | risk +0.4 | /effort 2 | predicted 16.7 (self-computed: swarm-build history mean over 3 prior event(s))
 
 ======================================================================
 DREAM DRY-RUN
@@ -187,10 +189,10 @@ lesson: Repeated same-class wins dominate the log — tolerance is doing its job
 ======================================================================
 CHECKS
 ======================================================================
-dopamine:   50.0 -> 100.0
+dopamine:   50.0 -> 90.3
 cortisol:   30.0 -> 54.0
-serotonin:  55.0 -> 96.5
-oxytocin:   50.0 -> 87.0
+serotonin:  55.0 -> 90.7
+oxytocin:   50.0 -> 86.8
 filing tolerance after 4 identical wins: 0.45 (< 1.00 = tolerance bit: True)
 lane trust: {'claude-mac': 86.0, 'hermes-sf': 81.0, 'codex-sf': 26.0}
 ALL CHECKS PASSED

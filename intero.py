@@ -86,8 +86,14 @@ def fmt_dt(dt):
 # ---------------------------------------------------------------------------
 def read_muse_usage(now):
     """Run the subscription-status data source and parse its brief."""
-    out = subprocess.run(["subscription-status", "status"],
-                         capture_output=True, text=True, check=True)
+    try:
+        out = subprocess.run(["subscription-status", "status"],
+                             capture_output=True, text=True, check=True)
+    except (OSError, subprocess.CalledProcessError) as e:
+        raise SystemExit(
+            f"intero: Muse usage source unavailable ({e}) — this feed "
+            "reads fleet-local sources (see the module docstring); "
+            "nothing was fired.")
     text = out.stdout
     plan = re.search(r"on the (\w+) subscription", text)
     used = re.search(r"Usage:\s*([\d.]+)% of weekly limit", text)
@@ -168,6 +174,8 @@ def _find_line(lines, needle):
 
 
 def read_codex_windows(now):
+    if not os.path.exists(MEMORY_MD):
+        return []  # fleet-local source absent — skip, don't crash
     with open(MEMORY_MD, encoding="utf-8") as fh:
         lines = fh.read().splitlines()
     events = []
@@ -211,6 +219,8 @@ def read_codex_windows(now):
 # Source 3: dated cliff list (life audit AUDIT.md, LIMBIC batch table)
 # ---------------------------------------------------------------------------
 def read_audit_cliffs(now):
+    if not os.path.exists(AUDIT_MD):
+        return []  # fleet-local source absent — skip, don't crash
     with open(AUDIT_MD, encoding="utf-8") as fh:
         text = fh.read()
     lines = text.splitlines()
@@ -295,9 +305,13 @@ def render(now, usage, live, expired, dry_run):
     out.append(f"- Muse usage [{usage['source']}]")
     for ln in usage["raw"].splitlines():
         out.append(f"    {ln}")
-    out.append("- Codex windows: ~/MEMORY.md (machines section)")
+    out.append("- Codex windows: ~/MEMORY.md (machines section)"
+               + ("" if os.path.exists(MEMORY_MD)
+                  else " — NOT FOUND, skipped"))
     out.append("- Cliff list: ~/workspace/life-audit-2026-12-18/"
-               "AUDIT.md (LIMBIC cliff-event batch table)")
+               "AUDIT.md (LIMBIC cliff-event batch table)"
+               + ("" if os.path.exists(AUDIT_MD)
+                  else " — NOT FOUND, skipped"))
     out.append("")
     out.append(f"WOULD-FIRE EVENTS ({len(live)}) — each maps to:")
     out.append("  endocrine.py event cliff_projected --task-class "

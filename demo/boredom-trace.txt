@@ -1,4 +1,4 @@
-GLAND demo — boredom / tolerance flip scenario
+LIMBIC demo — boredom / tolerance flip scenario
 ============================================================
 
 Scenario: each round, score all candidates under the current

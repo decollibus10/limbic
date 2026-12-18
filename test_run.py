@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""GLAND self-test.
+"""LIMBIC self-test.
 
 F-19 fix: this test used to move the LIVE hormones.json/events.jsonl
 aside to .testbak files and restore them in a finally — a SIGKILL,
@@ -89,7 +89,7 @@ def levels():
 def main():
     try:
         print("=" * 70)
-        print("GLAND SELF-TEST — fresh state")
+        print("LIMBIC SELF-TEST — fresh state")
         print("=" * 70)
         run("endocrine.py", "state")
         start_levels, _ = levels()

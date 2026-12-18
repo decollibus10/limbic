@@ -1,7 +1,7 @@
-# GLAND — an endocrine dispatch layer for an agent fleet
+# LIMBIC — an endocrine dispatch layer for an agent fleet
 
-GLAND gives an agent fleet something like a hormonal system. Not rewards —
-**state that changes how much things are worth.** A fleet running GLAND
+LIMBIC gives an agent fleet something like a hormonal system. Not rewards —
+**state that changes how much things are worth.** A fleet running LIMBIC
 chases what has been surprisingly good, trusts lanes that keep landing,
 gets stressed and narrows focus when work stalls, tires, rests, and —
 overnight or whenever its human goes quiet — *dreams*: it replays the
@@ -54,7 +54,7 @@ Candidates are JSON: `{name, lane, task_class, value, novelty, effort}`.
 The dispatcher reads state + recommendations **before** spawning, and
 logs an outcome event **when work lands, blocks, stalls, or dies**.
 
-GLAND ships in **Observe mode**: recommendations are advisory and logged;
+LIMBIC ships in **Observe mode**: recommendations are advisory and logged;
 the dispatcher may override, with the reason logged. Enforce mode (where
 recovery mode can actually suppress new starts) is a separate, explicit
 decision by the fleet's owner. Full protocol: [SPEC.md](SPEC.md).

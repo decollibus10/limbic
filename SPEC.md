@@ -1,6 +1,6 @@
-# GLAND — Endocrine Dispatch Layer: Spec
+# LIMBIC — Endocrine Dispatch Layer: Spec
 
-GLAND is a state layer that sits between Ember (the dispatcher) and the
+LIMBIC is a state layer that sits between Ember (the dispatcher) and the
 agent fleet. It does not do work and it does not spawn anything. It keeps a
 small set of hormone-like signals that rise and fall with what the fleet
 actually experiences, and turns those signals into dispatch knobs: which
@@ -85,14 +85,14 @@ stored last-tick timestamp; `state` and `recommend` tick implicitly.
 1. **Before spawning lanes:** run `endocrine.py state` and
    `endocrine.py recommend candidates.json`. The candidate list is the
    tasks under consideration, each `{name, lane, task_class, value,
-   novelty, effort}`. GLAND returns them scored and ranked with a one-line
+   novelty, effort}`. LIMBIC returns them scored and ranked with a one-line
    reason each.
 2. **When a lane lands, blocks, stalls, or dies:** log the matching event
    with the value that was predicted at dispatch time.
 3. **OBSERVE mode first (current mode):** recommendations are advisory.
    Ember may override any ranking, but the override and its reason are
    logged as a note in the run's own report, so the dream pass can see
-   where the model disagreed with the dispatcher. GLAND never blocks a
+   where the model disagreed with the dispatcher. LIMBIC never blocks a
    dispatch in Observe mode.
 4. **Enforce mode** — where recovery mode actually suppresses new starts
    and rankings bind — begins only when Christian approves it explicitly.

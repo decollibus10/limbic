@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""GLAND demo scenario — boredom / tolerance flip.
+"""LIMBIC demo scenario — boredom / tolerance flip.
 
 Throwaway demo: a familiar, low-novelty task (inbox-filing-batch) starts
 out winning on raw value, but every success decays its per-class dopamine
@@ -89,7 +89,7 @@ def main(argv=None):
     candidates = PARAMS["candidates"]
 
     lines = []
-    lines.append("GLAND demo — boredom / tolerance flip scenario")
+    lines.append("LIMBIC demo — boredom / tolerance flip scenario")
     lines.append("=" * 60)
     lines.append("")
     lines.append("Scenario: each round, score all candidates under the current")

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""GLAND — endocrine dispatch layer for the agent fleet.
+"""LIMBIC — endocrine dispatch layer for the agent fleet.
 
 Hormones are STATE that changes valuation, not rewards themselves.
 Each signal has: a level (0-100), a set point, a decay rate, and a receptor

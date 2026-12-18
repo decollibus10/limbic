@@ -65,7 +65,12 @@ BANDS = {
 # ----------------------------------------------------------------------
 def _load_frames(path):
     """Parse raw frames: list of (t, amps_list, phases_list_or_None)."""
-    raw = ANSI.sub("", open(path, encoding="utf-8", errors="replace").read())
+    try:
+        with open(path, encoding="utf-8", errors="replace") as fh:
+            raw = ANSI.sub("", fh.read())
+    except OSError as e:
+        raise SystemExit(f"cannot read capture file {path}: "
+                         f"{e.strerror or e}")
     frames = []
     for tok in re.split(r"(?=\d{10}\.\d+ )", raw):
         m = re.match(r"(\d{10}\.\d+) (.*)", tok.strip(), re.S)

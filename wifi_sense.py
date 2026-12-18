@@ -426,8 +426,14 @@ def cmd_selftest(args):
 
 def cmd_analyze(args):
     sense = MotionSense(calib_secs=args.calib_secs)
-    src = sys.stdin if args.input == "-" else open(args.input, "r",
-                                                   encoding="utf-8")
+    if args.input == "-":
+        src = sys.stdin
+    else:
+        try:
+            src = open(args.input, "r", encoding="utf-8")
+        except OSError as e:
+            raise SystemExit(f"cannot open input {args.input}: "
+                             f"{e.strerror or e}")
 
     def on_event(t, etype, payload):
         print(f"[{t:.1f}] {etype} {json.dumps(payload)}")

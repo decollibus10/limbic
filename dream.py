@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""GLAND daydream pass — the fleet's self-improvement sleep.
+"""LIMBIC daydream pass — the fleet's self-improvement sleep.
 
 Reads events.jsonl since the last dream, replays them, and slowly retunes
 the endocrine engine: receptor sensitivities and set points drift a few
