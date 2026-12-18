@@ -1,0 +1,144 @@
+LIMBIC nervous-layer test — throwaway state at /home/hatch/workspace/endocrine-harness/demo/.nerve-test-state
+
+== (a) lane_blocked_tap -> surface_tap in the same run ==
+$ nerve.py signal lane_blocked_tap --source supervisor --payload {"lane": "claude-mac", "detail": "Trust dialog"}
+  signal #1 logged: lane_blocked_tap from supervisor
+  endocrine pulse (blocker): adrenaline spike + cortisol up (hard blocker)
+adrenaline after signal: 28.0 (set point 10; the endocrine blocker event pulses +18)
+$ nerve.py run-arcs
+  FIRED tap-block-immediate (surface_tap) on signal #1 lane_blocked_tap — tap surfaced in the reflex queue with a priority flag [reflex record #2]
+  run-arcs done: 1 signal(s) evaluated, 1 open reflex item(s).
+CHECK [PASS] (a) tap is in reflex-queue.md in the same run, PRIORITY — - [ ] 2026-12-18T07:26:43+00:00 · tap-block-immediate · SURFACE_TAP PRIORITY — lane_blocked_tap from supervisor: {"detail": "Trust dialog", "lane": "claude-mac"}
+CHECK [PASS] (a) signal pulsed adrenaline via the blocker event — adrenaline 28.0
+
+== (c) duplicate tap signal inside cooldown ==
+$ nerve.py signal lane_blocked_tap --source supervisor --payload {"lane": "claude-mac", "detail": "Trust dialog"}
+  signal #3 logged: lane_blocked_tap from supervisor
+  endocrine pulse (blocker): adrenaline spike + cortisol up (hard blocker)
+$ nerve.py run-arcs
+  signal #3 lane_blocked_tap: arc tap-block-immediate SUPPRESSED by cooldown (60s) — not re-fired
+  run-arcs done: 1 signal(s) evaluated, 1 open reflex item(s).
+CHECK [PASS] (c) duplicate suppressed by cooldown — still 1 queue item — tap items 1, suppressed records 1
+
+== (b) cortisol_ceiling -> freeze -> recommend refuses ==
+$ nerve.py signal cortisol_ceiling --source endocrine --payload {"cortisol": 91.0}
+  signal #5 logged: cortisol_ceiling from endocrine
+$ nerve.py run-arcs
+  FIRED cortisol-freeze (freeze_dispatch) on signal #5 cortisol_ceiling — freeze.json set — recommend now refuses new starts [reflex record #6]
+  run-arcs done: 1 signal(s) evaluated, 2 open reflex item(s).
+CHECK [PASS] (b) freeze.json set by the cortisol-freeze arc
+$ endocrine.py recommend /home/hatch/workspace/endocrine-harness/demo/.nerve-test-state/candidates.json
+  DISPATCH FROZEN by reflex arc cortisol-freeze at 2026-12-18T07:26:43+00:00 (Cortisol ceiling freezes dispatch — triggered by cortisol_ceiling) — recommend refuses new starts until the freeze is lifted (nerve.py unfreeze).
+  [exit 3]
+CHECK [PASS] (b) recommend refuses while frozen, citing the freeze — exit 3
+$ nerve.py unfreeze
+  freeze lifted (was set by arc cortisol-freeze at 2026-12-18T07:26:43+00:00); recorded as signal #7. recommend accepts new starts again.
+$ endocrine.py recommend /home/hatch/workspace/endocrine-harness/demo/.nerve-test-state/candidates.json
+  1. ordinary-work [lane-a/filing] score 47.74 — value 40 base 41.2 | novelty +1.5 (tol 1.00) | trust +0.0 (post-effort, familiarity x1.00) | urgency +5.0 | risk +0.0 | /effort 1 | predicted 35.0 (self-computed: no-history prior 35 (no prior filing events))
+CHECK [PASS] (b) after unfreeze, recommend ranks again — exit 0
+
+== (d) sense — proprioception from on-disk records ==
+$ nerve.py sense
+  # Proprioception — where the body's limbs are
+  _generated 2026-12-18T07:26:44+00:00 by nerve.py sense (on-disk records only, no network probing — except the Flipper limb, probed live via flipper.py)_
+  
+  - **LIMBIC (endocrine layer):** alive — 2 events logged, last tick 0s ago. Levels: dopamine 50, cortisol 42, serotonin 55, adrenaline 46, oxytocin 50, testosterone 45, melatonin 20. Recovery mode: off. Persona: none.
+  - **Heartbeat:** last beat 0s ago (1 line(s) on record).
+  - **Fleet lanes (claims board):** 3 active claim(s).
+    - Swarm 0224 Lane A | Google AI Pro student free-year eligibility verification (research only) | ~/workspace/google-ai-pro-student-2026-12-18/ — last seen 2026-12-18
+    - Swarm 0224 Lane B | Benefits evidence packets: NJDOL $207 packet + SNAP/GA document checklist (prep only) | ~/workspace/njdol-packet-2026-12 — last seen 2026-12-18
+    - Swarm 0224 Lane C | Flipper limb completion: nerve.py signal taxonomy + proprioception roster + SPEC §7 paragraph | ~/workspace/endocrine-ha — last seen 2026-12-18 02:25
+  - **Flipper Zero "Yiger" (RF limb):** ABSENT — live PnP enumeration via Star Forge (CDStarforge), USB found no Flipper in normal or DFU mode.
+  - **Reflex queue:** 2 open item(s). Dispatch frozen: no.
+  - **Signal bus:** 7 record(s); last was dispatch_unfrozen 0s ago.
+  - **Machines:** UNKNOWN — v1 reads on-disk records only and does no network probing — machine last-seen is UNKNOWN unless a record on disk says otherwise.
+  
+  (snapshot written to /home/hatch/workspace/endocrine-harness/demo/.nerve-test-state/proprioception.json + /home/hatch/workspace/endocrine-harness/demo/.nerve-test-state/proprioception.md)
+CHECK [PASS] (d) LIMBIC limb present with event_count — event_count 2
+CHECK [PASS] (d) heartbeat freshness read from heartbeat.md — last_seen 0s ago
+CHECK [PASS] (d) machines honestly UNKNOWN (no network probing in v1)
+
+== (e) unmatched signal type ==
+$ nerve.py signal mystery_hiccup --source test --payload {"what": "nothing known"}
+  signal #8 logged: mystery_hiccup from test (unlisted type — logged; arcs fire only on matches)
+$ nerve.py run-arcs
+  signal #7 dispatch_unfrozen: no arc matches — logged, ignored
+  signal #8 mystery_hiccup: no arc matches — logged, ignored
+  run-arcs done: 2 signal(s) evaluated, 2 open reflex item(s).
+CHECK [PASS] (e) unmatched type logged + ignored cleanly (exit 0, queue unchanged)
+
+== arcs disable/enable smoke (stall-watch) ==
+$ nerve.py arcs disable stall-watch
+  arc stall-watch DISABLED (override saved in nerve-state.json)
+$ nerve.py signal lane_stall --source watchdog --payload {"lane": "lane-a"}
+  signal #9 logged: lane_stall from watchdog
+$ nerve.py run-arcs
+  signal #9 lane_stall: arc stall-watch is DISABLED — skipped
+  run-arcs done: 1 signal(s) evaluated, 2 open reflex item(s).
+CHECK [PASS] disabled arc does not fire
+$ nerve.py arcs enable stall-watch
+  arc stall-watch ENABLED (override saved in nerve-state.json)
+$ nerve.py signal lane_stall --source watchdog --payload {"lane": "lane-a"}
+  signal #10 logged: lane_stall from watchdog
+$ nerve.py run-arcs
+  FIRED stall-watch (escalate) on signal #10 lane_stall — escalated as an URGENT reflex-queue item [reflex record #11]
+  run-arcs done: 1 signal(s) evaluated, 3 open reflex item(s).
+CHECK [PASS] re-enabled arc fires (stall escalated, URGENT) — - [ ] 2026-12-18T07:26:46+00:00 · stall-watch · ESCALATE URGENT — lane_stall from watchdog: {"lane": "lane-a"}
+
+== endocrine state shows the reflex line ==
+$ endocrine.py state
+  HORMONES (level / set point / sensitivity):
+    dopamine        50.0 /  50.0 / 1.00
+    cortisol        42.0 /  30.0 / 1.00
+    serotonin       55.0 /  55.0 / 1.00
+    adrenaline      45.9 /  10.0 / 1.00
+    oxytocin        50.0 /  50.0 / 1.00
+    testosterone    45.0 /  45.0 / 1.00
+    melatonin       20.0 /  20.0 / 1.00
+  MODES:
+    lowpower  off                                            LOW POWER — conservation
+    sentinel  off                                            SENTINEL — paranoia, useful
+    auditor   off                                            AUDITOR — verification dial (OCD, useful)
+    anxiety   off                                            ANXIETY — proactivity
+    adhd      off                                            ADHD — divergent + hyperfocus
+    mania     off                                            MANIA — SURGE
+  PERSONA: none (base baseline, base trust table)
+  COMPOUNDS (pharmacology):
+    alcohol     hl   1.2h  conc 0.00 | doses 0 | tol x1.00 | dep 0.00
+    caffeine    hl     5h  conc 0.00 | doses 0 | tol x1.00 | dep 0.00
+    focus       hl     3h  conc 0.00 | doses 0 | tol x1.00 | dep 0.00
+    melatonin   hl     1h  conc 0.00 | doses 0 | tol x1.00 | dep 0.00
+    modafinil   hl    12h  conc 0.00 | doses 0 | tol x1.00 | dep 0.00
+    nicotine    hl  0.35h  conc 0.00 | doses 0 | tol x1.00 | dep 0.00
+    placebo     hl   0.5h  conc 0.00 | doses 0 | tol x1.00 | dep 0.00
+    sertraline  hl    26h  conc 0.00 | doses 0 | tol x1.00 | dep 0.00
+    no active compounds
+  KNOBS:
+    recovery_mode: False
+    parallelism_cap: 2
+    retry_persistence: 3
+    exploration_bonus: 0.167
+    urgency: 0.42
+    seeking: 0.5
+    risk_appetite: 0.45
+    lane_preference_order: []
+    lane_trust: {}
+    active_modes: {}
+    persona: None
+    verification_depth: 0
+    hyperfocus: None
+    live_cliffs: 0
+    mania_cooldown: False
+    active_compounds: no active compounds
+    verification_capacity: 3.0
+    decision_noise: 0.0
+    fatigue_blocked: False
+    cortisol_reactivity: 1.0
+    surge_drain_multiplier: 1.0
+    seeking_pressure: 0.0
+    dream_pressure: 0.2
+  REFLEXES: 3 open item(s) in the reflex queue (nerve.py)
+  events logged: 2  last_tick: 2026-12-18T07:26:46+00:00
+CHECK [PASS] state prints 'REFLEXES: N open item(s)'
+
+RESULT: ALL NERVE CHECKS PASSED (a, b, c, d, e + arcs disable/enable + state line)

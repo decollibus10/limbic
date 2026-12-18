@@ -1,0 +1,31 @@
+# GLAND runtime state — one fleet's lived experience, not the program.
+# The engine regenerates hormones.json at set points on first run.
+hormones.json
+events.jsonl
+personas.json
+dream-journal.md
+dream-lessons.md
+dream-state.json
+
+# test scratch / backups
+*.testbak
+_test_candidates.json
+__pycache__/
+
+# Public-repo curation (Dec 18, 2026): personal fleet data never ships
+.eyes-state/
+.limbic.lock
+heartbeat.md
+dream-cron-state.md
+DEPLOY.md
+PHONE-SENSES.md
+benchmark/
+wifi-sense/
+demo/phone-senses-test-output.txt
+demo/interoception-dry-run.txt
+demo/.phone-pulls/
+demo/.phone-senses-state/
+demo/.modes-test-state/
+demo/.nerve-test-state/
+demo/eyes-ears-test-output.txt
+demo/flipper-test-output.txt

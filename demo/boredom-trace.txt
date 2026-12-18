@@ -1,0 +1,217 @@
+GLAND demo — boredom / tolerance flip scenario
+============================================================
+
+Scenario: each round, score all candidates under the current
+endocrine state, take the #1 pick, and fire a task_success
+event for it. inbox-filing-batch starts ahead, but repeated
+filing successes decay the filing tolerance factor (x0.82 per
+success, floor 0.25), shrinking its measured dopamine payout;
+filing is also chronically under-predicted (predicted 15 vs
+value 20, surprise +5). As dopamine stays up, the novelty term
+for deep-research-dive (novelty 1.0) rises, until the ranking
+flips and deep-research-dive becomes the pick.
+
+PARAMS:
+{
+  "rounds": 16,
+  "candidates": [
+    {
+      "name": "inbox-filing-batch",
+      "lane": null,
+      "task_class": "filing",
+      "value": 20,
+      "novelty": 0.0,
+      "effort": 1
+    },
+    {
+      "name": "deep-research-dive",
+      "lane": null,
+      "task_class": "research",
+      "value": 34,
+      "novelty": 1.0,
+      "effort": 2
+    },
+    {
+      "name": "triage-support-queue",
+      "lane": null,
+      "task_class": "triage",
+      "value": 26,
+      "novelty": 0.3,
+      "effort": 2
+    },
+    {
+      "name": "typo-level-bugfix",
+      "lane": null,
+      "task_class": "quickfix",
+      "value": 12,
+      "novelty": 0.1,
+      "effort": 1
+    }
+  ],
+  "filing_predicted": 15,
+  "other_predicted": "value"
+}
+
+Isolation note: lane=None everywhere ON PURPOSE — per-lane
+trust would be divided by effort in score_task and distort
+the comparison; the demo isolates the tolerance/dopamine
+mechanic.
+
+iterations: 1
+
+Round 1
+  dopamine 50.0 | serotonin 55.0 | cortisol 30.0 | filing tolerance 1.00
+  ranked:
+    1. inbox-filing-batch [filing] score 22.40
+    2. deep-research-dive [research] score 21.54
+    3. triage-support-queue [triage] score 15.31
+    4. typo-level-bugfix [quickfix] score 13.94
+  pick: inbox-filing-batch
+  filing dopamine payout: +6.10 | filing tolerance after event: 0.82
+
+Round 2
+  dopamine 56.1 | serotonin 60.0 | cortisol 27.0 | filing tolerance 0.82
+  ranked:
+    1. inbox-filing-batch [filing] score 22.82
+    2. deep-research-dive [research] score 22.20
+    3. triage-support-queue [triage] score 15.67
+    4. typo-level-bugfix [quickfix] score 14.25
+  pick: inbox-filing-batch
+  filing dopamine payout: +5.29 | filing tolerance after event: 0.67
+
+Round 3
+  dopamine 61.4 | serotonin 65.0 | cortisol 24.0 | filing tolerance 0.67
+  ranked:
+    1. inbox-filing-batch [filing] score 23.24
+    2. deep-research-dive [research] score 22.82
+    3. triage-support-queue [triage] score 16.03
+    4. typo-level-bugfix [quickfix] score 14.56
+  pick: inbox-filing-batch
+  filing dopamine payout: +4.63 | filing tolerance after event: 0.55
+
+Round 4
+  dopamine 66.0 | serotonin 70.0 | cortisol 21.0 | filing tolerance 0.55
+  ranked:
+    1. inbox-filing-batch [filing] score 23.66
+    2. deep-research-dive [research] score 23.41
+    3. triage-support-queue [triage] score 16.37
+    4. typo-level-bugfix [quickfix] score 14.86
+  pick: inbox-filing-batch
+  filing dopamine payout: +4.08 | filing tolerance after event: 0.45
+
+Round 5
+  dopamine 70.1 | serotonin 75.0 | cortisol 18.0 | filing tolerance 0.45
+  ranked:
+    1. inbox-filing-batch [filing] score 24.08
+    2. deep-research-dive [research] score 23.97
+    3. triage-support-queue [triage] score 16.70
+    4. typo-level-bugfix [quickfix] score 15.15
+  pick: inbox-filing-batch
+  filing dopamine payout: +3.63 | filing tolerance after event: 0.37
+
+Round 6
+  dopamine 73.7 | serotonin 80.0 | cortisol 15.0 | filing tolerance 0.37
+  ranked:
+    1. deep-research-dive [research] score 24.51
+    2. inbox-filing-batch [filing] score 24.50
+    3. triage-support-queue [triage] score 17.03
+    4. typo-level-bugfix [quickfix] score 15.44
+  pick: deep-research-dive
+*** FLIP: round 6 — pick changed from inbox-filing-batch to deep-research-dive ***
+
+Round 7
+  dopamine 76.4 | serotonin 85.7 | cortisol 12.5 | filing tolerance 0.37
+  ranked:
+    1. deep-research-dive [research] score 27.85
+    2. inbox-filing-batch [filing] score 25.03
+    3. triage-support-queue [triage] score 17.42
+    4. typo-level-bugfix [quickfix] score 15.78
+  pick: deep-research-dive
+
+Round 8
+  dopamine 79.2 | serotonin 89.5 | cortisol 11.0 | filing tolerance 0.37
+  ranked:
+    1. deep-research-dive [research] score 30.73
+    2. inbox-filing-batch [filing] score 25.39
+    3. triage-support-queue [triage] score 17.69
+    4. typo-level-bugfix [quickfix] score 16.03
+  pick: deep-research-dive
+
+Round 9
+  dopamine 81.9 | serotonin 91.1 | cortisol 10.2 | filing tolerance 0.37
+  ranked:
+    1. deep-research-dive [research] score 33.15
+    2. inbox-filing-batch [filing] score 25.54
+    3. triage-support-queue [triage] score 17.83
+    4. typo-level-bugfix [quickfix] score 16.14
+  pick: deep-research-dive
+
+Round 10
+  dopamine 84.6 | serotonin 91.6 | cortisol 9.9 | filing tolerance 0.37
+  ranked:
+    1. deep-research-dive [research] score 35.25
+    2. inbox-filing-batch [filing] score 25.58
+    3. triage-support-queue [triage] score 17.90
+    4. typo-level-bugfix [quickfix] score 16.20
+  pick: deep-research-dive
+
+Round 11
+  dopamine 87.0 | serotonin 91.8 | cortisol 9.7 | filing tolerance 0.37
+  ranked:
+    1. deep-research-dive [research] score 37.06
+    2. inbox-filing-batch [filing] score 25.59
+    3. triage-support-queue [triage] score 17.94
+    4. typo-level-bugfix [quickfix] score 16.23
+  pick: deep-research-dive
+
+Round 12
+  dopamine 88.6 | serotonin 91.8 | cortisol 9.7 | filing tolerance 0.37
+  ranked:
+    1. deep-research-dive [research] score 38.52
+    2. inbox-filing-batch [filing] score 25.60
+    3. triage-support-queue [triage] score 17.97
+    4. typo-level-bugfix [quickfix] score 16.24
+  pick: deep-research-dive
+
+Round 13
+  dopamine 89.4 | serotonin 91.8 | cortisol 9.6 | filing tolerance 0.37
+  ranked:
+    1. deep-research-dive [research] score 39.65
+    2. inbox-filing-batch [filing] score 25.60
+    3. triage-support-queue [triage] score 17.98
+    4. typo-level-bugfix [quickfix] score 16.25
+  pick: deep-research-dive
+
+Round 14
+  dopamine 89.8 | serotonin 91.8 | cortisol 9.6 | filing tolerance 0.37
+  ranked:
+    1. deep-research-dive [research] score 39.73
+    2. inbox-filing-batch [filing] score 25.60
+    3. triage-support-queue [triage] score 17.99
+    4. typo-level-bugfix [quickfix] score 16.26
+  pick: deep-research-dive
+
+Round 15
+  dopamine 90.0 | serotonin 91.8 | cortisol 9.6 | filing tolerance 0.37
+  ranked:
+    1. deep-research-dive [research] score 39.76
+    2. inbox-filing-batch [filing] score 25.60
+    3. triage-support-queue [triage] score 17.99
+    4. typo-level-bugfix [quickfix] score 16.26
+  pick: deep-research-dive
+
+Round 16
+  dopamine 90.1 | serotonin 91.8 | cortisol 9.6 | filing tolerance 0.37
+  ranked:
+    1. deep-research-dive [research] score 39.78
+    2. inbox-filing-batch [filing] score 25.60
+    3. triage-support-queue [triage] score 17.99
+    4. typo-level-bugfix [quickfix] score 16.26
+  pick: deep-research-dive
+
+------------------------------------------------------------
+Summary
+  filing payout on first pick: +6.10
+  filing payout on last pick: +3.63
+  flip round: 6
+  dopamine level at flip round: 73.7

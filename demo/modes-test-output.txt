@@ -1,0 +1,311 @@
+LIMBIC modes test — real CLI, throwaway state at demo/.modes-test-state/
+====================================================================
+
+$ endocrine.py state
+  HORMONES (level / set point / sensitivity):
+    dopamine        50.0 /  50.0 / 1.00
+    cortisol        30.0 /  30.0 / 1.00
+    serotonin       55.0 /  55.0 / 1.00
+    adrenaline      10.0 /  10.0 / 1.00
+    oxytocin        50.0 /  50.0 / 1.00
+    testosterone    45.0 /  45.0 / 1.00
+    melatonin       20.0 /  20.0 / 1.00
+  MODES:
+    lowpower  off                                            LOW POWER — conservation
+    sentinel  off                                            SENTINEL — paranoia, useful
+    auditor   off                                            AUDITOR — verification dial (OCD, useful)
+    anxiety   off                                            ANXIETY — proactivity
+    adhd      off                                            ADHD — divergent + hyperfocus
+    mania     off                                            MANIA — SURGE
+  PERSONA: none (base baseline, base trust table)
+  COMPOUNDS (pharmacology):
+    alcohol     hl   1.2h  conc 0.00 | doses 0 | tol x1.00 | dep 0.00
+    caffeine    hl     5h  conc 0.00 | doses 0 | tol x1.00 | dep 0.00
+    focus       hl     3h  conc 0.00 | doses 0 | tol x1.00 | dep 0.00
+    melatonin   hl     1h  conc 0.00 | doses 0 | tol x1.00 | dep 0.00
+    modafinil   hl    12h  conc 0.00 | doses 0 | tol x1.00 | dep 0.00
+    nicotine    hl  0.35h  conc 0.00 | doses 0 | tol x1.00 | dep 0.00
+    placebo     hl   0.5h  conc 0.00 | doses 0 | tol x1.00 | dep 0.00
+    sertraline  hl    26h  conc 0.00 | doses 0 | tol x1.00 | dep 0.00
+    no active compounds
+  KNOBS:
+    recovery_mode: False
+    parallelism_cap: 2
+    retry_persistence: 3
+    exploration_bonus: 0.167
+    urgency: 0.3
+    seeking: 0.5
+    risk_appetite: 0.45
+    lane_preference_order: []
+    lane_trust: {}
+    active_modes: {}
+    persona: None
+    verification_depth: 0
+    hyperfocus: None
+    live_cliffs: 0
+    mania_cooldown: False
+    active_compounds: no active compounds
+    verification_capacity: 3.0
+    decision_noise: 0.0
+    fatigue_blocked: False
+    cortisol_reactivity: 1.0
+    surge_drain_multiplier: 1.0
+    seeking_pressure: 0.0
+    dream_pressure: 0.2
+  REFLEXES: 0 open item(s) in the reflex queue (nerve.py)
+  events logged: 0  last_tick: 2026-12-18T07:25:34+00:00
+[setup] fresh state: cortisol 30.0, dopamine 50.0, melatonin 20.0
+
+--------------------------------------------------------------------
+(a) ANXIETY — cliff_projected raises cortisol before any failure
+--------------------------------------------------------------------
+$ endocrine.py mode on anxiety --intensity 60
+  anxiety ON at intensity 60 for 120 min (expires 2026-12-18T09:25:34+00:00)
+$ endocrine.py event cliff_projected --task-class usage-limit --hours 6 --stakes 80
+  event cliff_projected: cliff registered: usage-limit in 6h, stakes 80 (proximity 0.70) — cortisol +15.5 in advance, before anything has failed
+$ endocrine.py recommend /home/hatch/workspace/endocrine-harness/demo/.modes-test-state/cands_a.json
+  ANXIETY: 1 pre-mortem candidate(s) grown from live cliffs.
+  1. pre-mortem: verify usage-limit before the cliff [None/pre-mortem] score 50.93 — value 43 base 44.1 | novelty +1.0 (tol 1.00) | trust +0.0 (post-effort, familiarity x1.00) | urgency +5.8 | risk +0.0 | /effort 1 | predicted 35.0 (self-computed: no-history prior 35 (no prior pre-mortem events))
+  2. routine-inbox-pass [None/filing] score 23.83 — value 20 base 20.6 | novelty +0.5 (tol 1.00) | trust +0.0 (post-effort, familiarity x1.00) | urgency +2.7 | risk +0.0 | /effort 1 | predicted 35.0 (self-computed: no-history prior 35 (no prior filing events))
+CHECK (a) cortisol pre-rises on a projected cliff: PASS — cortisol 30.0 -> 45.5 with zero failures fired; pre-mortem candidate in recommend: 1. pre-mortem: verify usage-limit before the cliff [None/pre-mortem] score 50.93 — value 43 base 44.1 | novelt
+
+$ endocrine.py mode off anxiety
+  anxiety OFF (switched off)
+--------------------------------------------------------------------
+(d) PERSONAS — HUNTER's trust flips a ranking; MONK flips it back
+--------------------------------------------------------------------
+$ endocrine.py persona switch hunter
+  persona switched to hunter — its baseline offsets and its own trust table now apply
+$ endocrine.py event lane_landed --lane lane-x --task-class research --value 80 --predicted 80
+  event lane_landed: dopamine +6.4 (surprise +0.0 x tolerance 1.00); trust[lane-x] -> 64.0
+$ endocrine.py event lane_landed --lane lane-x --task-class research --value 80 --predicted 80
+  event lane_landed: dopamine +6.4 (surprise +0.0 x tolerance 0.82); trust[lane-x] -> 78.0
+$ endocrine.py event lane_landed --lane lane-x --task-class research --value 80 --predicted 80
+  event lane_landed: dopamine +6.4 (surprise +0.0 x tolerance 0.67); trust[lane-x] -> 92.0
+$ endocrine.py event lane_landed --lane lane-x --task-class research --value 80 --predicted 80
+  event lane_landed: dopamine +6.4 (surprise +0.0 x tolerance 0.55); trust[lane-x] -> 100.0
+$ endocrine.py event lane_landed --lane lane-x --task-class research --value 80 --predicted 80
+  event lane_landed: dopamine +6.4 (surprise +0.0 x tolerance 0.45); trust[lane-x] -> 100.0
+$ endocrine.py recommend /home/hatch/workspace/endocrine-harness/demo/.modes-test-state/cands_d.json
+  1. lane-x-deep-work [lane-x/research] score 61.76 — value 30 base 37.4 | novelty +5.8 (tol 0.37) | trust +15.9 (post-effort, familiarity x1.63) | urgency +2.7 | risk +0.0 | /effort 1 | predicted 80.0 (self-computed: research history mean over 5 prior event(s)) | persona hunter (own trust table)
+  2. lane-y-deep-work [lane-y/research] score 51.22 — value 34 base 42.3 | novelty +5.8 (tol 0.37) | trust +0.0 (post-effort, familiarity x1.63) | urgency +3.1 | risk +0.0 | /effort 1 | predicted 80.0 (self-computed: research history mean over 5 prior event(s)) | persona hunter (own trust table)
+$ endocrine.py persona switch monk
+  persona switched to monk — its baseline offsets and its own trust table now apply
+$ endocrine.py recommend /home/hatch/workspace/endocrine-harness/demo/.modes-test-state/cands_d.json
+  1. lane-y-deep-work [lane-y/research] score 51.22 — value 34 base 42.3 | novelty +5.8 (tol 0.37) | trust +0.0 (post-effort, familiarity x1.63) | urgency +3.1 | risk +0.0 | /effort 1 | predicted 80.0 (self-computed: research history mean over 5 prior event(s)) | persona monk (own trust table)
+  2. lane-x-deep-work [lane-x/research] score 45.88 — value 30 base 37.4 | novelty +5.8 (tol 0.37) | trust +0.0 (post-effort, familiarity x1.63) | urgency +2.7 | risk +0.0 | /effort 1 | predicted 80.0 (self-computed: research history mean over 5 prior event(s)) | persona monk (own trust table)
+CHECK (d) persona switch changes the ranking on identical candidates: PASS — HUNTER trust[lane-x] = 100 (base table untouched: {}); under HUNTER #1 = lane-x-deep-work; under MONK #1 = lane-y-deep-work
+
+$ endocrine.py persona off
+  persona off — back to base baseline and base trust table
+--------------------------------------------------------------------
+(b) ADHD — surprise win locks HYPERFOCUS; flat payout releases it
+--------------------------------------------------------------------
+$ endocrine.py mode on adhd --intensity 80
+  adhd ON at intensity 80 for 120 min (expires 2026-12-18T09:25:35+00:00)
+$ endocrine.py event task_success --task-class research --value 80 --predicted 20
+  event task_success: dopamine +26.4 (surprise +60.0 x tolerance 0.37); HYPERFOCUS locked on research (surprise +60.0 >= 15)
+$ endocrine.py recommend /home/hatch/workspace/endocrine-harness/demo/.modes-test-state/cands_b.json
+  1. more-research [None/research] score 80.56 — value 30 base 37.6 | novelty +11.7 (tol 0.30) | trust +0.0 (post-effort, familiarity x1.70) | urgency +2.5 | risk +0.0 | /effort 1 | predicted 80.0 (self-computed: research history mean over 6 prior event(s)) | ADHD slice +4.8 (short task) | HYPERFOCUS +24.0 (locked on research)
+  2. shiny-new-thing [None/filing] score 66.80 — value 45 base 56.4 | novelty +13.9 (tol 1.00) | trust +0.0 (post-effort, familiarity x1.00) | urgency +3.7 | risk +0.0 | /effort 1 | predicted 35.0 (self-computed: no-history prior 35 (no prior filing events)) | ADHD slice +4.8 (short task) | HYPERFOCUS -12.0 (switching away from research)
+$ endocrine.py event task_success --task-class research --value 10 --predicted 10
+  event task_success: dopamine +0.8 (surprise +0.0 x tolerance 0.30); HYPERFOCUS released: research payout 0.8 below floor 2
+CHECK (b) hyperfocus locks, dominates, and releases: PASS — locked on research; value-30 locked class ranked #1 over the value-45 rival (r 6 prior event(s)) | ADHD slice +4.8 (short task) | HYPERFOCUS +24.0 (locked on research)); after a flat +0.8 payout, hyperfocus = None
+
+$ endocrine.py mode off adhd
+  adhd OFF (switched off)
+--------------------------------------------------------------------
+(c) MANIA — cap lifts x2; expiry forces cooldown + recovery
+--------------------------------------------------------------------
+$ endocrine.py state
+  HORMONES (level / set point / sensitivity):
+    dopamine        91.0 /  50.0 / 1.00
+    cortisol        24.5 /  30.0 / 1.00
+    serotonin       91.6 /  55.0 / 1.00
+    adrenaline      13.0 /  10.0 / 1.00
+    oxytocin        65.0 /  50.0 / 1.00
+    testosterone    45.0 /  45.0 / 1.00
+    melatonin       20.0 /  20.0 / 1.00
+  TOLERANCE (dopamine payout factor per task class):
+    research             0.25
+  MODES:
+    lowpower  off                                            LOW POWER — conservation
+    sentinel  off                                            SENTINEL — paranoia, useful
+    auditor   off                                            AUDITOR — verification dial (OCD, useful)
+    anxiety   off (cooldown until 2026-12-18T07:35:34+00:00) ANXIETY — proactivity
+    adhd      off (cooldown until 2026-12-18T07:35:35+00:00) ADHD — divergent + hyperfocus
+    mania     off                                            MANIA — SURGE
+  PERSONA: none (base baseline, base trust table)
+  CLIFFS (projected, being felt in advance):
+    usage-limit          in    6.0h  stakes 80
+  COMPOUNDS (pharmacology):
+    alcohol     hl   1.2h  conc 0.00 | doses 0 | tol x1.00 | dep 0.00
+    caffeine    hl     5h  conc 0.00 | doses 0 | tol x1.00 | dep 0.00
+    focus       hl     3h  conc 0.00 | doses 0 | tol x1.00 | dep 0.00
+    melatonin   hl     1h  conc 0.00 | doses 0 | tol x1.00 | dep 0.00
+    modafinil   hl    12h  conc 0.00 | doses 0 | tol x1.00 | dep 0.00
+    nicotine    hl  0.35h  conc 0.00 | doses 0 | tol x1.00 | dep 0.00
+    placebo     hl   0.5h  conc 0.00 | doses 0 | tol x1.00 | dep 0.00
+    sertraline  hl    26h  conc 0.00 | doses 0 | tol x1.00 | dep 0.00
+    no active compounds
+  KNOBS:
+    recovery_mode: False
+    parallelism_cap: 2
+    retry_persistence: 4
+    exploration_bonus: 0.85
+    urgency: 0.245
+    seeking: 0.91
+    risk_appetite: 0.45
+    lane_preference_order: []
+    lane_trust: {}
+    active_modes: {}
+    persona: None
+    verification_depth: 0
+    hyperfocus: None
+    live_cliffs: 1
+    mania_cooldown: False
+    active_compounds: no active compounds
+    verification_capacity: 3.0
+    decision_noise: 0.0
+    fatigue_blocked: False
+    cortisol_reactivity: 1.0
+    surge_drain_multiplier: 1.0
+    seeking_pressure: 0.0
+    dream_pressure: 0.2
+  REFLEXES: 0 open item(s) in the reflex queue (nerve.py)
+  events logged: 15  last_tick: 2026-12-18T07:25:35+00:00
+$ endocrine.py mode on mania --for 30m
+  mania ON at intensity 80 for 30 min (expires 2026-12-18T07:55:35+00:00)
+$ endocrine.py state
+  HORMONES (level / set point / sensitivity):
+    dopamine        91.0 /  50.0 / 1.00  (effective set point 78.0 — modes/persona)
+    cortisol        24.5 /  30.0 / 1.00
+    serotonin       91.6 /  55.0 / 1.00
+    adrenaline      13.0 /  10.0 / 1.00
+    oxytocin        65.0 /  50.0 / 1.00
+    testosterone    45.0 /  45.0 / 1.00  (effective set point 73.0 — modes/persona)
+    melatonin       20.0 /  20.0 / 1.00
+  TOLERANCE (dopamine payout factor per task class):
+    research             0.25
+  MODES:
+    lowpower  off                                            LOW POWER — conservation
+    sentinel  off                                            SENTINEL — paranoia, useful
+    auditor   off                                            AUDITOR — verification dial (OCD, useful)
+    anxiety   off (cooldown until 2026-12-18T07:35:34+00:00) ANXIETY — proactivity
+    adhd      off (cooldown until 2026-12-18T07:35:35+00:00) ADHD — divergent + hyperfocus
+    mania     ON  intensity 80  30 min left                  MANIA — SURGE
+  PERSONA: none (base baseline, base trust table)
+  CLIFFS (projected, being felt in advance):
+    usage-limit          in    6.0h  stakes 80
+  COMPOUNDS (pharmacology):
+    alcohol     hl   1.2h  conc 0.00 | doses 0 | tol x1.00 | dep 0.00
+    caffeine    hl     5h  conc 0.00 | doses 0 | tol x1.00 | dep 0.00
+    focus       hl     3h  conc 0.00 | doses 0 | tol x1.00 | dep 0.00
+    melatonin   hl     1h  conc 0.00 | doses 0 | tol x1.00 | dep 0.00
+    modafinil   hl    12h  conc 0.00 | doses 0 | tol x1.00 | dep 0.00
+    nicotine    hl  0.35h  conc 0.00 | doses 0 | tol x1.00 | dep 0.00
+    placebo     hl   0.5h  conc 0.00 | doses 0 | tol x1.00 | dep 0.00
+    sertraline  hl    26h  conc 0.00 | doses 0 | tol x1.00 | dep 0.00
+    no active compounds
+  KNOBS:
+    recovery_mode: False
+    parallelism_cap: 5
+    retry_persistence: 4
+    exploration_bonus: 0.85
+    urgency: 0.245
+    seeking: 0.91
+    risk_appetite: 0.45
+    lane_preference_order: []
+    lane_trust: {}
+    active_modes: {'mania': 80.0}
+    persona: None
+    verification_depth: 0
+    hyperfocus: None
+    live_cliffs: 1
+    mania_cooldown: False
+    active_compounds: no active compounds
+    verification_capacity: 3.0
+    decision_noise: 0.0
+    fatigue_blocked: False
+    cortisol_reactivity: 1.0
+    surge_drain_multiplier: 1.0
+    seeking_pressure: 0.0
+    dream_pressure: 0.2
+  REFLEXES: 0 open item(s) in the reflex queue (nerve.py)
+  events logged: 16  last_tick: 2026-12-18T07:25:35+00:00
+[test] mania expires_at moved into the past (simulated 30 min)
+$ endocrine.py state
+  HORMONES (level / set point / sensitivity):
+    dopamine        91.0 /  50.0 / 1.00
+    cortisol        24.5 /  30.0 / 1.00
+    serotonin       91.6 /  55.0 / 1.00
+    adrenaline      12.9 /  10.0 / 1.00
+    oxytocin        65.0 /  50.0 / 1.00
+    testosterone    45.0 /  45.0 / 1.00
+    melatonin       50.0 /  20.0 / 1.00
+  TOLERANCE (dopamine payout factor per task class):
+    research             0.25
+  MODES:
+    lowpower  off                                            LOW POWER — conservation
+    sentinel  off                                            SENTINEL — paranoia, useful
+    auditor   off                                            AUDITOR — verification dial (OCD, useful)
+    anxiety   off (cooldown until 2026-12-18T07:35:34+00:00) ANXIETY — proactivity
+    adhd      off (cooldown until 2026-12-18T07:35:35+00:00) ADHD — divergent + hyperfocus
+    mania     off (cooldown until 2026-12-18T07:55:36+00:00) MANIA — SURGE
+  PERSONA: none (base baseline, base trust table)
+  CLIFFS (projected, being felt in advance):
+    usage-limit          in    6.0h  stakes 80
+  MANIA COOLDOWN until 2026-12-18T07:55:36+00:00 (recovery enforced)
+  COMPOUNDS (pharmacology):
+    alcohol     hl   1.2h  conc 0.00 | doses 0 | tol x1.00 | dep 0.00
+    caffeine    hl     5h  conc 0.00 | doses 0 | tol x1.00 | dep 0.00
+    focus       hl     3h  conc 0.00 | doses 0 | tol x1.00 | dep 0.00
+    melatonin   hl     1h  conc 0.00 | doses 0 | tol x1.00 | dep 0.00
+    modafinil   hl    12h  conc 0.00 | doses 0 | tol x1.00 | dep 0.00
+    nicotine    hl  0.35h  conc 0.00 | doses 0 | tol x1.00 | dep 0.00
+    placebo     hl   0.5h  conc 0.00 | doses 0 | tol x1.00 | dep 0.00
+    sertraline  hl    26h  conc 0.00 | doses 0 | tol x1.00 | dep 0.00
+    no active compounds
+  KNOBS:
+    recovery_mode: True
+    parallelism_cap: 2
+    retry_persistence: 4
+    exploration_bonus: 0.85
+    urgency: 0.245
+    seeking: 0.91
+    risk_appetite: 0.45
+    lane_preference_order: []
+    lane_trust: {}
+    active_modes: {}
+    persona: None
+    verification_depth: 0
+    hyperfocus: None
+    live_cliffs: 1
+    mania_cooldown: True
+    active_compounds: no active compounds
+    verification_capacity: 3.0
+    decision_noise: 0.0
+    fatigue_blocked: False
+    cortisol_reactivity: 1.0
+    surge_drain_multiplier: 1.0
+    seeking_pressure: 0.0
+    dream_pressure: 0.5
+  REFLEXES: 0 open item(s) in the reflex queue (nerve.py)
+  events logged: 17  last_tick: 2026-12-18T07:25:36+00:00
+CHECK (c) surge lifts the cap, expiry forces the crash: PASS — parallelism_cap 2 -> 5 during surge; after expiry: mania off, cooldown until 2026-12-18T07:55:36+00:00, melatonin 20.0 -> 50.0 (spike), recovery_mode True
+
+--------------------------------------------------------------------
+(e) LOW POWER — recommend returns only the highest-value candidate
+--------------------------------------------------------------------
+$ endocrine.py mode on lowpower
+  lowpower ON at intensity 100 for 240 min (expires 2026-12-18T11:25:36+00:00)
+$ endocrine.py recommend /home/hatch/workspace/endocrine-harness/demo/.modes-test-state/cands_e.json
+  RECOVERY MODE: cortisol/melatonin high — new starts suppressed; finish or rest, don't spawn.
+  LOW POWER: returning ONLY the single highest-value candidate; new parallel starts suppressed.
+  1. the-one-big-thing [None/research] score 39.99 — value 90 base 112.5 | novelty +10.9 (tol 0.25) | trust +0.0 (post-effort, familiarity x1.75) | urgency +6.6 | risk +0.0 | /effort 2 | predicted 70.0 (self-computed: research history mean over 7 prior event(s)) | RECOVERY MODE -25 (new starts suppressed)
+CHECK (e) low power returns exactly one candidate: PASS — 1 ranked line(s) returned: 1. the-one-big-thing [None/research] score 39.99 — value 90 base 112.5 | novelty +10.9 (tol 0.25) | 
+
+$ endocrine.py mode off lowpower
+  lowpower OFF (switched off)
+====================================================================
+RESULT: ALL 5 MODE CHECKS PASSED (a, b, c, d, e)

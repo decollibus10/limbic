@@ -1,0 +1,205 @@
+{
+  "about": "LIMBIC formulary \u2014 simulated compounds for the endocrine dispatch layer. Pure state math: dose-response, pharmacokinetics (absorption -> peak -> elimination by half-life), tolerance, dependence, withdrawal. Nothing here is a real substance or medical advice; it is a model the fleet's hormone engine reads. Parameters are per-compound; mechanics live in pharma.py.",
+  "compounds": {
+    "alcohol": {
+      "absorb_k_per_h": 6.0,
+      "active_threshold": 0.15,
+      "class": "depressant / anxiolytic",
+      "conc_cap": 3.5,
+      "dependence_decay_per_h": 0.003,
+      "dependence_per_dose": 0.08,
+      "fx": {
+        "cortisol_drift": -9.0,
+        "decision_noise": 0.45,
+        "rebound_accrual_per_h": 4.5,
+        "rebound_release_per_h": 10.0,
+        "testosterone_drift": 5.0,
+        "verification_delta": -2.0
+      },
+      "half_life_h": 1.2,
+      "label": "alcohol",
+      "profile": "Borrowed calm, repaid with interest: the rebound debt accrues while drinking and is released as a cortisol overshoot after clearance.",
+      "targets": "Cortisol down, risk (testosterone effect) up, verification depth DOWN, decision noise up. Next-cycle rebound: cortisol overshoots ABOVE baseline once it clears \u2014 the hangxiety, which feeds the anxiety module.",
+      "tolerance_floor": 0.45,
+      "tolerance_per_dose": 0.92,
+      "tolerance_recovery_per_h": 0.01,
+      "withdrawal_dependence": 0.35,
+      "withdrawal_fx": {
+        "adrenaline_drift": 2.0,
+        "cortisol_drift": 2.0
+      },
+      "withdrawal_hours": 8.0
+    },
+    "caffeine": {
+      "absorb_k_per_h": 3.0,
+      "active_threshold": 0.15,
+      "class": "stimulant (mild) / adenosine antagonist",
+      "conc_cap": 3.0,
+      "dependence_decay_per_h": 0.003,
+      "dependence_per_dose": 0.14,
+      "fx": {
+        "adrenaline_drift": 1.5,
+        "melatonin_block": 8.0
+      },
+      "half_life_h": 5.0,
+      "label": "caffeine",
+      "profile": "Tolerance builds steadily; dependence is real but slow. Withdrawal = cortisol bump + exploration dip (the headache) for ~6h after clearance.",
+      "targets": "Blocks the melatonin/fatigue signal at the receptor: while concentration is up, fatigue pressure cannot accumulate. Mild adrenaline lift.",
+      "tolerance_floor": 0.4,
+      "tolerance_per_dose": 0.93,
+      "tolerance_recovery_per_h": 0.008,
+      "withdrawal_dependence": 0.25,
+      "withdrawal_fx": {
+        "cortisol_drift": 1.2,
+        "cortisol_onset": 5.0,
+        "dopamine_drift": -3.5
+      },
+      "withdrawal_hours": 6.0
+    },
+    "focus": {
+      "absorb_k_per_h": 4.0,
+      "active_threshold": 0.2,
+      "class": "stimulant",
+      "conc_cap": 3.0,
+      "dependence_decay_per_h": 0.004,
+      "dependence_per_dose": 0.1,
+      "fx": {
+        "adrenaline_drift": 7.0,
+        "crash_accrual_per_h": 5.0,
+        "crash_release_per_h": 11.0,
+        "dopamine_drift": 13.0,
+        "exploration_delta": -0.35
+      },
+      "half_life_h": 3.0,
+      "label": "focus (stimulant, adderall-class)",
+      "profile": "Fast tolerance (x0.85 per dose). The crash is not optional: while concentration is high the body borrows dopamine from later; the debt is repaid, with an undershoot below baseline, once the compound clears.",
+      "targets": "Dopamine and adrenaline up, exploration down (hyperfocus-lite: seeking narrows to one channel). Fast tolerance. Offset CRASH: dopamine dips BELOW baseline in proportion to the dose taken.",
+      "tolerance_floor": 0.3,
+      "tolerance_per_dose": 0.85,
+      "tolerance_recovery_per_h": 0.01,
+      "withdrawal_dependence": 0.3,
+      "withdrawal_fx": {
+        "dopamine_drift": -1.5
+      },
+      "withdrawal_hours": 4.0
+    },
+    "melatonin": {
+      "absorb_k_per_h": 5.0,
+      "active_threshold": 0.15,
+      "class": "chronobiotic",
+      "conc_cap": 3.0,
+      "dependence_decay_per_h": 0.0,
+      "dependence_per_dose": 0.0,
+      "fx": {
+        "melatonin_drift": 5.0,
+        "onset_melatonin": 30.0
+      },
+      "half_life_h": 1.0,
+      "label": "melatonin",
+      "profile": "Short half-life, no dependence. Its job is timing: dose it and the next dream/consolidation window opens immediately.",
+      "targets": "Direct melatonin spike on dosing, plus drift while on board: consolidation / dream pressure now. Caffeine and modafinil compete at the same receptor \u2014 the stronger concentration wins the fatigue signal.",
+      "tolerance_floor": 0.5,
+      "tolerance_per_dose": 0.95,
+      "tolerance_recovery_per_h": 0.01,
+      "withdrawal_dependence": 9.9,
+      "withdrawal_fx": {},
+      "withdrawal_hours": 0.0
+    },
+    "modafinil": {
+      "absorb_k_per_h": 2.0,
+      "active_threshold": 0.2,
+      "class": "eugeroic (wakefulness)",
+      "conc_cap": 2.5,
+      "dependence_decay_per_h": 0.002,
+      "dependence_per_dose": 0.02,
+      "fx": {
+        "melatonin_block": 7.0
+      },
+      "half_life_h": 12.0,
+      "label": "modafinil",
+      "profile": "Minimal tolerance, minimal dependence. The boring compound \u2014 which is the point.",
+      "targets": "Melatonin/fatigue suppressed for a long half-life with NO dopamine spike: clean wakefulness. Competes with melatonin at the fatigue receptor alongside caffeine.",
+      "tolerance_floor": 0.7,
+      "tolerance_per_dose": 0.98,
+      "tolerance_recovery_per_h": 0.005,
+      "withdrawal_dependence": 0.6,
+      "withdrawal_fx": {
+        "melatonin_drift": 2.0
+      },
+      "withdrawal_hours": 4.0
+    },
+    "nicotine": {
+      "absorb_k_per_h": 12.0,
+      "active_threshold": 0.1,
+      "class": "stimulant (short-acting)",
+      "conc_cap": 3.0,
+      "dependence_decay_per_h": 0.006,
+      "dependence_per_dose": 0.2,
+      "fx": {
+        "craving_dopamine_drift": -10.0,
+        "craving_min_dependence": 0.15,
+        "craving_threshold": 0.35,
+        "onset_dopamine": 6.0
+      },
+      "half_life_h": 0.35,
+      "label": "nicotine",
+      "profile": "No separate withdrawal window \u2014 the craving loop IS the withdrawal, and it runs whenever concentration is low and dependence is up.",
+      "targets": "Very short half-life, sharp small dopamine spike per dose, the fastest tolerance in the formulary, and a CRAVING loop: between doses, baseline dopamine sags in proportion to dependence, creating periodic seeking pressure that only the next dose relieves.",
+      "tolerance_floor": 0.25,
+      "tolerance_per_dose": 0.8,
+      "tolerance_recovery_per_h": 0.02,
+      "withdrawal_dependence": 9.9,
+      "withdrawal_fx": {},
+      "withdrawal_hours": 0.0
+    },
+    "placebo": {
+      "absorb_k_per_h": 1.0,
+      "active_threshold": 0.1,
+      "class": "control",
+      "conc_cap": 3.0,
+      "dependence_decay_per_h": 0.0,
+      "dependence_per_dose": 0.0,
+      "fx": {
+        "belief_nudge": 1.5
+      },
+      "half_life_h": 0.5,
+      "label": "placebo",
+      "profile": "Effect size: one nudge of at most 1.5 points on one hormone, chosen at random. If a real compound cannot beat this, it is not doing anything.",
+      "targets": "No pharmacology. The effect is belief: one tiny random nudge at dosing time and a note the dream journal can find later. The control group every other compound is measured against.",
+      "tolerance_floor": 1.0,
+      "tolerance_per_dose": 1.0,
+      "tolerance_recovery_per_h": 0.0,
+      "withdrawal_dependence": 9.9,
+      "withdrawal_fx": {},
+      "withdrawal_hours": 0.0
+    },
+    "sertraline": {
+      "absorb_k_per_h": 1.5,
+      "active_threshold": 0.3,
+      "class": "ssri",
+      "conc_cap": 3.0,
+      "dependence_decay_per_h": 0.0,
+      "dependence_per_dose": 0.0,
+      "fx": {
+        "cortisol_blunt_max": 0.35,
+        "discontinuation_hours": 48.0,
+        "discontinuation_min_shift": 3.0,
+        "setpoint_ceiling": 68.0,
+        "setpoint_drift_per_h": 0.12,
+        "setpoint_shift_cap": 12.0
+      },
+      "half_life_h": 26.0,
+      "label": "sertraline (SSRI)",
+      "profile": "Modeled as adaptation, not dependence: the set-point shift IS the drug. Discontinuation noise starts only if the accumulated shift is >= 3 points when concentration runs out.",
+      "targets": "No acute effect. Sustained concentration slowly raises the serotonin SET POINT and blunts cortisol reactivity. Stopping after sustained use causes a few ticks of receptor-sensitivity noise (discontinuation).",
+      "tolerance_floor": 1.0,
+      "tolerance_per_dose": 1.0,
+      "tolerance_recovery_per_h": 0.0,
+      "withdrawal_dependence": 9.9,
+      "withdrawal_fx": {},
+      "withdrawal_hours": 0.0
+    }
+  },
+  "units": "concentration is in standard-dose units (1.0 = one standard dose near peak). Time is in tick-hours (the engine's tick clock).",
+  "version": 1
+}

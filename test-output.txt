@@ -1,0 +1,196 @@
+======================================================================
+GLAND SELF-TEST — fresh state
+======================================================================
+$ endocrine.py state
+HORMONES (level / set point / sensitivity):
+  dopamine        50.0 /  50.0 / 1.00
+  cortisol        30.0 /  30.0 / 1.00
+  serotonin       55.0 /  55.0 / 1.00
+  adrenaline      10.0 /  10.0 / 1.00
+  oxytocin        50.0 /  50.0 / 1.00
+  testosterone    45.0 /  45.0 / 1.00
+  melatonin       20.0 /  20.0 / 1.00
+MODES:
+  lowpower  off                                            LOW POWER — conservation
+  sentinel  off                                            SENTINEL — paranoia, useful
+  auditor   off                                            AUDITOR — verification dial (OCD, useful)
+  anxiety   off                                            ANXIETY — proactivity
+  adhd      off                                            ADHD — divergent + hyperfocus
+  mania     off                                            MANIA — SURGE
+PERSONA: none (base baseline, base trust table)
+COMPOUNDS (pharmacology):
+  alcohol     hl   1.2h  conc 0.00 | doses 0 | tol x1.00 | dep 0.00
+  caffeine    hl     5h  conc 0.00 | doses 0 | tol x1.00 | dep 0.00
+  focus       hl     3h  conc 0.00 | doses 0 | tol x1.00 | dep 0.00
+  melatonin   hl     1h  conc 0.00 | doses 0 | tol x1.00 | dep 0.00
+  modafinil   hl    12h  conc 0.00 | doses 0 | tol x1.00 | dep 0.00
+  nicotine    hl  0.35h  conc 0.00 | doses 0 | tol x1.00 | dep 0.00
+  placebo     hl   0.5h  conc 0.00 | doses 0 | tol x1.00 | dep 0.00
+  sertraline  hl    26h  conc 0.00 | doses 0 | tol x1.00 | dep 0.00
+  no active compounds
+KNOBS:
+  recovery_mode: False
+  parallelism_cap: 2
+  retry_persistence: 3
+  exploration_bonus: 0.167
+  urgency: 0.3
+  seeking: 0.5
+  risk_appetite: 0.45
+  lane_preference_order: []
+  lane_trust: {}
+  active_modes: {}
+  persona: None
+  verification_depth: 0
+  hyperfocus: None
+  live_cliffs: 0
+  mania_cooldown: False
+  active_compounds: no active compounds
+  verification_capacity: 3.0
+  decision_noise: 0.0
+  fatigue_blocked: False
+  cortisol_reactivity: 1.0
+  surge_drain_multiplier: 1.0
+  seeking_pressure: 0.0
+  dream_pressure: 0.2
+events logged: 0  last_tick: 2026-12-18T06:15:50+00:00
+
+RECOMMEND @ START:
+$ endocrine.py recommend /home/hatch/workspace/endocrine-harness/_test_candidates.json
+1. Big speculative swarm build [codex-sf/swarm-build] score 46.55 — value 80 base 82.4 | novelty +3.5 (tol 1.00) | trust +0.0 | urgency +7.2 | risk +0.0 | /effort 2
+2. Steady inbox triage sweep [hermes-sf/triage] score 40.20 — value 35 base 36.1 | novelty +1.0 (tol 1.00) | trust +0.0 | urgency +3.1 | risk +0.0 | /effort 1
+3. Repeat the proven filing task [claude-mac/filing] score 33.85 — value 30 base 30.9 | novelty +0.2 (tol 1.00) | trust +0.0 | urgency +2.7 | risk +0.0 | /effort 1
+4. Novel REA probe on a new target [hermes-sf/rea-probe] score 33.17 — value 55 base 56.6 | novelty +4.8 (tol 1.00) | trust +0.0 | urgency +5.0 | risk +0.0 | /effort 2
+
+======================================================================
+EVENT SEQUENCE (15 events)
+======================================================================
+$ endocrine.py event task_success --lane claude-mac --task-class filing --value 30 --predicted 28
+event task_success: dopamine +4.2 (surprise +2.0 x tolerance 1.00); trust[claude-mac] -> 59.0
+
+$ endocrine.py event task_success --lane claude-mac --task-class filing --value 30 --predicted 30
+event task_success: dopamine +2.4 (surprise +0.0 x tolerance 0.82); trust[claude-mac] -> 68.0
+
+$ endocrine.py event task_success --lane claude-mac --task-class filing --value 30 --predicted 30
+event task_success: dopamine +2.4 (surprise +0.0 x tolerance 0.67); trust[claude-mac] -> 77.0
+
+$ endocrine.py event task_success --lane hermes-sf --task-class rea-probe --value 60 --predicted 25
+event task_success: dopamine +36.3 (surprise +35.0 x tolerance 1.00); trust[hermes-sf] -> 62.0
+
+$ endocrine.py event user_approval
+event user_approval: oxytocin/serotonin/dopamine up (approval is social reward)
+
+$ endocrine.py event task_failure --lane codex-sf --task-class swarm-build --value 20
+event task_failure: cortisol up, dopamine/serotonin down; trust[codex-sf] -> 42.0
+
+$ endocrine.py event stall --lane codex-sf --task-class swarm-build
+event stall: cortisol +7.0 (stall pressure), melatonin up (fatigue)
+
+$ endocrine.py event task_failure --lane codex-sf --task-class swarm-build --value 20
+event task_failure: cortisol up, dopamine/serotonin down; trust[codex-sf] -> 34.0
+
+$ endocrine.py event blocker --lane codex-sf --task-class swarm-build
+event blocker: adrenaline spike + cortisol up (hard blocker)
+
+$ endocrine.py event lane_landed --lane hermes-sf --task-class triage --value 35 --predicted 30
+event lane_landed: dopamine +7.3 (surprise +5.0 x tolerance 1.00); trust[hermes-sf] -> 71.5
+
+$ endocrine.py event task_success --lane claude-mac --task-class filing --value 30 --predicted 30
+event task_success: dopamine +2.4 (surprise +0.0 x tolerance 0.55); trust[claude-mac] -> 86.0
+
+$ endocrine.py event big_opportunity --task-class rea-probe
+event big_opportunity: adrenaline spike, dopamine/testosterone up (opportunity)
+
+$ endocrine.py event lane_failed --lane codex-sf --task-class swarm-build --value 10
+event lane_failed: cortisol up, dopamine/serotonin down; trust[codex-sf] -> 26.0
+
+$ endocrine.py event task_success --lane hermes-sf --task-class triage --value 35 --predicted 33
+event task_success: dopamine +4.3 (surprise +2.0 x tolerance 0.82); trust[hermes-sf] -> 81.0
+
+$ endocrine.py event user_approval
+event user_approval: oxytocin/serotonin/dopamine up (approval is social reward)
+
+======================================================================
+STATE @ END
+======================================================================
+$ endocrine.py state
+HORMONES (level / set point / sensitivity):
+  dopamine       100.0 /  50.0 / 1.00
+  cortisol        54.0 /  30.0 / 1.00
+  serotonin       96.5 /  55.0 / 1.00
+  adrenaline      50.0 /  10.0 / 1.00
+  oxytocin        87.0 /  50.0 / 1.00
+  testosterone    51.0 /  45.0 / 1.00
+  melatonin       23.0 /  20.0 / 1.00
+TOLERANCE (dopamine payout factor per task class):
+  filing               0.45
+  rea-probe            0.82
+  triage               0.67
+MODES:
+  lowpower  off                                            LOW POWER — conservation
+  sentinel  off                                            SENTINEL — paranoia, useful
+  auditor   off                                            AUDITOR — verification dial (OCD, useful)
+  anxiety   off                                            ANXIETY — proactivity
+  adhd      off                                            ADHD — divergent + hyperfocus
+  mania     off                                            MANIA — SURGE
+PERSONA: none (base baseline, base trust table)
+COMPOUNDS (pharmacology):
+  alcohol     hl   1.2h  conc 0.00 | doses 0 | tol x1.00 | dep 0.00
+  caffeine    hl     5h  conc 0.00 | doses 0 | tol x1.00 | dep 0.00
+  focus       hl     3h  conc 0.00 | doses 0 | tol x1.00 | dep 0.00
+  melatonin   hl     1h  conc 0.00 | doses 0 | tol x1.00 | dep 0.00
+  modafinil   hl    12h  conc 0.00 | doses 0 | tol x1.00 | dep 0.00
+  nicotine    hl  0.35h  conc 0.00 | doses 0 | tol x1.00 | dep 0.00
+  placebo     hl   0.5h  conc 0.00 | doses 0 | tol x1.00 | dep 0.00
+  sertraline  hl    26h  conc 0.00 | doses 0 | tol x1.00 | dep 0.00
+  no active compounds
+KNOBS:
+  recovery_mode: False
+  parallelism_cap: 2
+  retry_persistence: 5
+  exploration_bonus: 1.0
+  urgency: 0.54
+  seeking: 1.0
+  risk_appetite: 0.51
+  lane_preference_order: ['claude-mac', 'hermes-sf', 'codex-sf']
+  lane_trust: {'claude-mac': 86.0, 'hermes-sf': 81.0, 'codex-sf': 26.0}
+  active_modes: {}
+  persona: None
+  verification_depth: 0
+  hyperfocus: None
+  live_cliffs: 0
+  mania_cooldown: False
+  active_compounds: no active compounds
+  verification_capacity: 3.0
+  decision_noise: 0.0
+  fatigue_blocked: False
+  cortisol_reactivity: 1.0
+  surge_drain_multiplier: 1.0
+  seeking_pressure: 0.0
+  dream_pressure: 0.23
+events logged: 15  last_tick: 2026-12-18T06:15:51+00:00
+
+RECOMMEND @ END:
+$ endocrine.py recommend /home/hatch/workspace/endocrine-harness/_test_candidates.json
+1. Steady inbox triage sweep [hermes-sf/triage] score 63.26 — value 35 base 44.8 | novelty +4.6 (tol 0.67) | trust +8.1 | urgency +5.7 | risk +0.1 | /effort 1
+2. Big speculative swarm build [codex-sf/swarm-build] score 58.22 — value 80 base 102.3 | novelty +7.0 (tol 1.00) | trust -6.3 | urgency +13.0 | risk +0.4 | /effort 2
+3. Repeat the proven filing task [claude-mac/filing] score 54.25 — value 30 base 38.4 | novelty +1.6 (tol 0.45) | trust +9.4 | urgency +4.9 | risk +0.0 | /effort 1
+4. Novel REA probe on a new target [hermes-sf/rea-probe] score 52.13 — value 55 base 70.3 | novelty +16.3 (tol 0.82) | trust +8.1 | urgency +8.9 | risk +0.6 | /effort 2
+
+======================================================================
+DREAM DRY-RUN
+======================================================================
+$ dream.py --dry-run
+dream 1: replayed 15 events (success 7, fail 3, stall 1, approval 2)
+tuning: dopamine sensitivity 1.00 -> 0.97 (same-class wins dominating — deepen tolerance); serotonin set point 55.0 -> 56.0 (steady landing streak — patience is paying off); oxytocin sensitivity 1.00 -> 1.03 (approvals are flowing — weight trust signals a bit more)
+lesson: Repeated same-class wins dominate the log — tolerance is doing its job; keep novelty in the candidate mix or seeking stalls.
+
+======================================================================
+CHECKS
+======================================================================
+dopamine:   50.0 -> 100.0
+cortisol:   30.0 -> 54.0
+serotonin:  55.0 -> 96.5
+oxytocin:   50.0 -> 87.0
+filing tolerance after 4 identical wins: 0.45 (< 1.00 = tolerance bit: True)
+lane trust: {'claude-mac': 86.0, 'hermes-sf': 81.0, 'codex-sf': 26.0}
+ALL CHECKS PASSED

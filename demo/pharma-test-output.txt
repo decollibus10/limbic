@@ -1,0 +1,54 @@
+======================================================================
+LIMBIC PHARMACOLOGY TEST — throwaway state, fake clock
+state dir: /tmp/limbic-pharma-test-qg6oajk5 (live state untouched)
+======================================================================
+
+(a) CAFFEINE — fatigue suppressed on board, withdrawal after
+  control   melatonin after 10h of fatigue input: 30.0
+  caffeine  melatonin after 10h of fatigue input: 0.0
+  [PASS] a1: caffeine held melatonin at 0.0 vs control 30.0 under identical fatigue input
+  clearance: withdrawal fired=True, cortisol peaked 35.9 (from 30.0), dopamine dipped to 46.5, exploration_bonus to 0.108
+  [PASS] a2: withdrawal window opened after clearance (dependence 0.30)
+  [PASS] a3: withdrawal cortisol bump 30.0 -> 35.9
+  [PASS] a4: withdrawal dip: dopamine 46.5, exploration 0.108 (baseline 0.167) — the headache
+  [PASS] a5: pharma tick logged 1 withdrawal event(s) to events.jsonl
+
+(b) NICOTINE — tolerance shrinks the spike, craving sags between doses
+  per-dose dopamine spikes: +4.80 -> +3.84 -> +3.07 -> +2.46 -> +1.97 -> +1.57
+  between-dose troughs:     49.0 -> 48.0 -> 47.1 -> 46.1 -> 45.1 -> 45.0
+  tolerance factor after 6 doses: 0.262, dependence 0.99, craving seen: True, seeking_pressure 0.99
+  [PASS] b1: spikes strictly shrinking (+4.80 -> +1.57)
+  [PASS] b2: tolerance factor 0.262 (fastest in the formulary)
+  [PASS] b3: craving sag: trough 49.0 -> 45.0 while baseline is 50
+
+(c) FOCUS (stimulant) — the crash undershoots baseline
+  baseline 50.0 -> peak 82.2 -> crash floor 46.0 (crash debt peaked 31.2)
+  [PASS] c1: dopamine peaked at 82.2
+  [PASS] c2: crash landed dopamine at 46.0, BELOW the pre-dose baseline 50.0
+
+(d) SERTRALINE (SSRI) — no acute effect, slow set-point drift
+  max acute level change 1h after first dose: 0.00
+  [PASS] d1: acute change 0.00 (nothing happens at first — that is the point)
+  after 14 days of daily doses: serotonin set point 55.1 -> 67.0 (shift +12.0), level 67.0, cortisol reactivity x0.65
+  [PASS] d2: set point drifted +11.9 over the long run
+  [PASS] d3: cortisol reactivity blunted to x0.65
+  [PASS] d4: discontinuation sensitivity noise appeared after stopping sustained use
+
+(e) ALCOHOL — verification depth drops, hangxiety overshoots
+  verification depth 3.0 -> 0.5 on board; cortisol 30.0 -> 20.9 drinking, then 34.4 after clearance
+  [PASS] e1: verification depth fell to 0.5 (from 3.0)
+  [PASS] e2: cortisol suppressed to 20.9 while drinking
+  [PASS] e3: rebound overshoot: cortisol 34.4 vs baseline 30.0 — the hangxiety, on schedule
+
+(interactions)
+  stimulant x MANIA: drain x1.67; one outcome event consumed 2 budget (not 1)
+  [PASS] i1: surge budget drains faster on a stimulant (x1.67)
+  [PASS] i2: cortisol ceiling (90 >= 85) ended the surge into cooldown — the ceiling is still hard-enforced on stimulants
+  receptor competition: melatonin 49.4 solo vs 38.6 with caffeine aboard
+  [PASS] i3: caffeine wins the fatigue receptor by concentration
+  placebo: max level movement 1.50; note: placebo administered — belief nudge only: serotonin -1.5. No pharmacology occurred. (dose #1)
+  [PASS] i4: placebo = belief nudge only, recorded for the dream journal
+
+======================================================================
+RESULT: ALL 21 PHARMA CHECKS PASSED (a-e + interactions)
+======================================================================

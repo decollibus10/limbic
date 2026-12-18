@@ -1,0 +1,13 @@
+PASS  initialize handshake — server={'name': 'limbic', 'version': '1.0.0'} protocol=2024-11-05
+PASS  ping
+PASS  tools/list — limbic_state, limbic_recommend, limbic_event, limbic_signal, limbic_tick, limbic_modes
+PASS  limbic_tick — tick: 0.000h elapsed; levels decayed toward set points.
+PASS  limbic_state — rendered state + JSON levels summary returned
+PASS  limbic_event — event task_success: predicted 35.0 self-computed: no-history prior 35 (no prior build events); dopamine +7.7 (surprise +5.0 x tolerance 1.00); trust[ember] -> 60.0
+PASS  limbic_recommend — 1. deep-work [ember/build] score 58.94 — value 50 base 53.3 | novelty +0.0 (tol 0.82) | trust +1.6 | urgency +4.1 | risk +0.0 | /effort 1 | predicted 40.0 (self-computed: build history mean over 1 prior event(s))
+PASS  limbic_signal — signal posted + arcs run
+PASS  limbic_modes — mode list + persona list returned
+PASS  unknown tool handled
+PASS  throwaway state written — /tmp/limbic-mcp-test
+
+11/11 checks passed; state dir: /tmp/limbic-mcp-test
